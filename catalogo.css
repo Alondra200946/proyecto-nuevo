@@ -1,0 +1,313 @@
+
+
+/* 🎨 VARIABLES Y RESETEO */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+:root {
+  --color-primario: #f07b9a;
+  --color-secundario: #f5c6d1;
+  --color-acento: #f07b9a;
+  --color-fondo: #fff8f0;
+  --color-texto: #333;
+  --color-sombra: rgba(0,0,0,0.15);
+  --radius: 8px;
+  --trans: all 0.3s ease;
+  --ff-texto: 'Montserrat', sans-serif;
+  --ff-titulos: 'Montserrat', sans-serif;
+}
+
+/* ESTRUCTURA GENERAL */
+html, body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+.main-content {
+  flex: 1;
+}
+
+/* 🩷 HEADER */
+header.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--color-primario);
+  color: #fff;
+  box-shadow: 0 3px 8px var(--color-sombra);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header .brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--radius);
+  transition: var(--trans);
+}
+
+.navbar a:hover,
+.navbar a.active {
+  background-color: #fff;
+  color: var(--color-primario);
+}
+
+/* 🔍 CONTROLES */
+.controles {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.controles input,
+.controles select {
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-secundario);
+  font-family: var(--ff-texto);
+  transition: var(--trans);
+}
+
+.controles input:focus,
+.controles select:focus {
+  outline: none;
+  border-color: var(--color-acento);
+}
+
+/* 🌸 HERO */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2rem 3rem;
+  gap: 2rem;
+}
+
+.hero-text h1 {
+  font-size: 2.5rem;
+  color: var(--color-primario);
+  margin-bottom: 1rem;
+}
+
+.hero-text p {
+  margin-bottom: 1.5rem;
+  color: var(--color-texto);
+}
+
+.hero .btn {
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-decoration: none;
+  color: #fff;
+  transition: var(--trans);
+}
+
+.btn.primary {
+  background: var(--color-primario);
+}
+
+.btn.primary:hover {
+  background: var(--color-secundario);
+  color: #fff;
+}
+
+.btn.secondary {
+  background: var(--color-secundario);
+  color: #333;
+}
+
+.hero-img img {
+  width: 400px;
+  border-radius: 12px;
+}
+
+/* 💄 PRODUCTOS DESTACADOS */
+.featured-products h2,
+.about-us h2 {
+  text-align: center;
+  margin: 2rem 0 1.5rem;
+  color: var(--color-primario);
+}
+
+.products-grid,
+#products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+  padding: 0 1rem;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 2px 6px var(--color-sombra);
+  transition: var(--trans);
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px var(--color-sombra);
+}
+
+.product-card img,
+.product-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: 0.7rem;
+  transition: transform var(--trans);
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.05);
+}
+
+.product-media,
+.product-card h3 {
+  font-family: var(--ff-titulos);
+  font-weight: 600;
+  color: var(--color-primario);
+  margin-bottom: 0.5rem;
+}
+
+.product-price,
+.product-card p {
+  font-weight: bold;
+  color: var(--color-acento);
+  margin-bottom: 0.5rem;
+}
+
+/* 🛒 CARRITO */
+.cart {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 320px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -3px 0 6px var(--color-sombra);
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.cart-items {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--color-fondo);
+  border-radius: var(--radius);
+  padding: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.qty-btn {
+  background: var(--color-secundario);
+  color: white;
+  border: none;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--trans);
+}
+
+.qty-btn:hover {
+  background: var(--color-acento);
+}
+
+/* 💬 MODAL */
+.modal {
+  display: none;
+  place-items: center;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0,0,0,0.4);
+  z-index: 2000;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 10px var(--color-sombra);
+  text-align: center;
+}
+
+/* 🌼 HERO 2 */
+.hero2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 40px 0;
+}
+
+.hero2 img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* 🧴 SOBRE NOSOTROS */
+.about-us {
+  text-align: center;
+  padding: 2rem;
+  background: #ffe4e1;
+  border-radius: 12px;
+  margin-top: 3rem;
+}
+
+/* 🦶 FOOTER */
+footer,
+.site-footer {
+  text-align: center;
+  padding: 1rem;
+  background: var(--color-primario);
+  color: #fff;
+  margin-top: auto;
+}

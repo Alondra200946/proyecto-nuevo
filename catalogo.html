@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MyMakeUp CR</title>
+  <link rel="stylesheet" href="catalogo.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">MyMakeUp CR</div>
+
+  <nav class="navbar">
+    <a href="index.html">Inicio</a>
+    <a href="catalogo.html">Catálogo</a>
+    <a href="acerca.html">Acerca de</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+
+  <div class="controls">
+    <input id="search" type="search" placeholder="Buscar productos..." aria-label="Buscar">
+    <select id="sort" aria-label="Ordenar">
+      <option value="default">Ordenar</option>
+      <option value="price-asc">Precio: menor a mayor</option>
+      <option value="price-desc">Precio: mayor a menor</option>
+      <option value="name-asc">Nombre A→Z</option>
+    </select>
+    <button id="cartToggle" class="cart-btn" aria-label="Abrir carrito">
+      🛍️ <span id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="main">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Bienvenida a MyMakeUp CR</h1>
+      <p>Descubre los mejores productos de maquillaje y resalta tu belleza única.</p>
+      <a href="#products" class="btn primary">Ver productos destacados</a>
+    </div>
+    <div class="hero-img">
+    </div>
+  </section>
+
+  <!-- Productos destacados (rellenados por catalogo.js) -->
+  <section class="products" id="products">
+    <!-- Los productos se cargan aquí desde catalogo.js -->
+  </section>
+
+  <!-- Carrito -->
+  <aside class="cart" id="cart" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Tu pedido</h3>
+      <button id="closeCart" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-summary">
+      <div class="subtotal">Total: <strong id="subtotal">₡0</strong></div>
+      <button id="checkoutBtn" class="btn primary">Realizar pedido</button>
+    </div>
+  </aside>
+
+  <!-- Modal de confirmación -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button id="closeModal" class="modal-close">✕</button>
+      <h2>Confirmar pedido</h2>
+      <p id="orderSummary">Revisa tu pedido antes de confirmar.</p>
+      <button id="confirmOrder" class="btn primary">Confirmar</button>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>© <span id="year"></span> MyMakeUp CR</p>
+</footer>
+
+<script src="catalogo.js" defer></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
